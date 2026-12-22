@@ -1,8 +1,24 @@
 
 <?php
+
+require_once __DIR__ . "/../config/connexion.php";
+
  if($_SERVER["REQUEST_METHOD"] == "POST"){
     $email = $_POST["email"];
     $password = $_POST["password"];
+    $requete = $conn->prepare("SELECT * FROM utilisateurs where email = :email");
+    $requete->execute(["email" => $email]);
+    $utilisateur = $requete ->fetch(PDO::FETCH_ASSOC);
+
+ if ($utilisateur && password_verify($password, $utilisateur['password'])) {
+
+    echo "Connexion réussie";
+
+} else {
+
+    echo "Email ou mot de passe incorrect";
+
+}
  }
 ?>
 
