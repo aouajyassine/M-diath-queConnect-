@@ -35,5 +35,11 @@ CREATE TABLE ouvrage_categories(
     Foreign key(id_ouvrage) references ouvrages(id_ouvrage) ON DELETE CASCADE, 
     Foreign key(id_categorie) references categories(id_categorie) ON DELETE CASCADE
 );
-
+CREATE TABLE utilisateurs(
+    id_utilisateur INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL
+);
 
