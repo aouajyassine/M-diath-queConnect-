@@ -4,6 +4,8 @@ session_start();
 
 require_once __DIR__ . "/../config/connexion.php";
 
+$erreur = "";
+
  if($_SERVER["REQUEST_METHOD"] == "POST"){
     $email = $_POST["email"];
     $password = $_POST["password"];
@@ -19,7 +21,7 @@ if ($utilisateur && password_verify($password, $utilisateur['password'])) {
     header("Location: dashboard.php");
     exit;
 } else {
-    echo "Email ou mot de passe incorrect";
+    $erreur = "Email ou mot de passe incorrect.";
 }
 
  }
@@ -93,6 +95,13 @@ if ($utilisateur && password_verify($password, $utilisateur['password'])) {
             </div>
 
             <!-- Login form -->
+             <?php if (!empty($erreur)) : ?>
+
+              <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-xl text-sm">
+              <?php echo htmlspecialchars($erreur); ?>
+              </div>
+
+            <?php endif; ?>
             <form action="" method="POST" class="space-y-5">
 
                 <!-- Email -->
