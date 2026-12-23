@@ -1,5 +1,6 @@
-
 <?php
+
+session_start();
 
 require_once __DIR__ . "/../config/connexion.php";
 
@@ -9,16 +10,18 @@ require_once __DIR__ . "/../config/connexion.php";
     $requete = $conn->prepare("SELECT * FROM utilisateurs where email = :email");
     $requete->execute(["email" => $email]);
     $utilisateur = $requete ->fetch(PDO::FETCH_ASSOC);
+    
+if ($utilisateur && password_verify($password, $utilisateur['password'])) {
 
- if ($utilisateur && password_verify($password, $utilisateur['password'])) {
+    $_SESSION['id'] = $utilisateur['id_utilisateur'];
+    $_SESSION['nom'] = $utilisateur['nom'];
 
-    echo "Connexion réussie";
-
+    header("Location: dashboard.php");
+    exit;
 } else {
-
     echo "Email ou mot de passe incorrect";
-
 }
+
  }
 ?>
 

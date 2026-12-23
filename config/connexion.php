@@ -11,6 +11,6 @@ try {
     exit("Une erreur est survenue. Veuillez réessayer plus tard.");
 }
 
-?>
+
 
 
