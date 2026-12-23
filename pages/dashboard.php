@@ -125,7 +125,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
         <!-- Sidebar bottom -->
         <div class="mt-auto pt-6 border-t border-white/[0.06]">
 
-            <a href="logout.php"
+            <a href="../logout.php"
                class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 transition">
 
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
