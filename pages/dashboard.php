@@ -7,6 +7,12 @@ if (!isset($_SESSION['id'])) {
     exit;
 }
 
+require_once __DIR__ . "/../config/connexion.php";
+
+require_once __DIR__ . "/../functions/ouvrages.php";
+
+$ouvrages = getAllOuvrages($conn);
+
 $nom = htmlspecialchars($_SESSION['nom']);
 
 ?>
@@ -282,8 +288,8 @@ $nom = htmlspecialchars($_SESSION['nom']);
 
             </section>
 
-
             <!-- Main panel -->
+             
             <section class="grid grid-cols-1 xl:grid-cols-3 gap-5">
 
                 <div class="xl:col-span-2 bg-[#171222] border border-white/[0.06] rounded-2xl p-7">
@@ -339,6 +345,51 @@ $nom = htmlspecialchars($_SESSION['nom']);
 
             </section>
 
+            <!-- Affiche des livres -->
+            <section class="bg-[#19152A] border border-purple-400/20 rounded-2xl p-6 mt-6">
+           <h2 class="text-xl font-bold text-white mb-5"> Liste des ouvrages </h2>
+
+    <?php if (!empty($ouvrages)) : ?>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left text-gray-300">
+
+                <thead class="text-xs uppercase text-violet-400 border-b border-white/10">
+                    <tr>
+                        <th class="px-4 py-3">ID</th>
+                        <th class="px-4 py-3">Titre</th>
+                        <th class="px-4 py-3">Auteur</th>
+                        <th class="px-4 py-3">Date de publication</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <?php foreach ($ouvrages as $ouvrage) : ?>
+
+                        <tr class="border-b border-white/5 hover:bg-white/5">
+
+                            <td class="px-4 py-3"> <?= htmlspecialchars($ouvrage['id_ouvrage'], ENT_QUOTES, 'UTF-8') ?> </td>
+
+                            <td class="px-4 py-3 text-white"> <?= htmlspecialchars($ouvrage['titre'], ENT_QUOTES, 'UTF-8') ?> </td>
+
+                            <td class="px-4 py-3"> <?= htmlspecialchars($ouvrage['auteur'], ENT_QUOTES, 'UTF-8') ?> </td>
+
+                            <td class="px-4 py-3"> <?= htmlspecialchars($ouvrage['date_publication'], ENT_QUOTES, 'UTF-8') ?> </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+      <?php else : ?>
+
+        <p class="text-gray-400 text-sm">
+            Aucun ouvrage disponible.
+        </p>
+
+    <?php endif; ?>
+
+       </section>
 
             <!-- Footer -->
             <footer class="mt-12 pt-6 border-t border-white/[0.06] flex flex-wrap justify-between gap-3 text-xs text-gray-500">
