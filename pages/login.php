@@ -2,6 +2,11 @@
 
 session_start();
 
+if (isset($_SESSION['id'])) {
+    header("Location: dashboard.php");
+    exit;
+}
+
 require_once __DIR__ . "/../config/connexion.php";
 
 $erreur = "";
