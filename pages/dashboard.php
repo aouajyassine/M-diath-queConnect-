@@ -11,7 +11,9 @@ require_once __DIR__ . "/../config/connexion.php";
 
 require_once __DIR__ . "/../functions/ouvrages.php";
 
-$ouvrages = getAllOuvrages($conn);
+$recherche = $_GET['recherche'] ?? "";
+
+$ouvrages = getAllOuvrages($conn , $recherche);
 
 $nom = htmlspecialchars($_SESSION['nom']);
 
@@ -348,6 +350,13 @@ $nom = htmlspecialchars($_SESSION['nom']);
             <!-- Affiche des livres -->
             <section class="bg-[#19152A] border border-purple-400/20 rounded-2xl p-6 mt-6">
            <h2 class="text-xl font-bold text-white mb-5"> Liste des ouvrages </h2>
+            
+<form method="GET" action="" class="flex flex-col sm:flex-row gap-3 mb-6">
+
+    <input type="text" name="recherche" value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>" placeholder="Rechercher par titre ou auteur..." class="w-full bg-[#0D0A16] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20" >
+
+    <button type="submit" class="px-6 py-3 bg-violet-600 hover:bg-violet-700 rounded-xl text-white font-medium transition"> Rechercher </button>
+    </form>
 
     <?php if (!empty($ouvrages)) : ?>
 
