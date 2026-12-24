@@ -390,13 +390,20 @@ $nom = htmlspecialchars($_SESSION['nom']);
                 </tbody>
             </table>
         </div>
-      <?php else : ?>
-
-        <p class="text-gray-400 text-sm">
+      
+       <?php else : ?>
+        <p class="text-gray-400 text-sm mt-4">
+        <?php if (!empty($recherche)) : ?>
+            Aucun ouvrage ne correspond à votre recherche :
+            <strong class="text-violet-400">
+                <?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>
+            </strong>
+         <?php else : ?>
             Aucun ouvrage disponible.
-        </p>
+        <?php endif; ?>
+          </p>
 
-    <?php endif; ?>
+        <?php endif; ?>
 
        </section>
 
