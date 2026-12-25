@@ -23,13 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $categoriesChoisies = $_POST['categories'] ?? [];
 
-    // Validation du titre
 $titreValide = filter_var( $titre, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^[\p{L}\p{M}0-9\s'’.,:;!?()\-]+$/u" ] ]);
 
-// Validation d'auteur
 $auteurValide = filter_var( $auteur, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^[\p{L}\p{M}\s'’.-]+$/u" ] ]);
 
-// Validation de la date
 $dateValide = filter_var( $date_publication, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^\d{4}-\d{2}-\d{2}$/" ]]);
 
 // Vérifier si la date existe réellement
@@ -97,13 +94,11 @@ $dateValide = $dateValide && DateTime::createFromFormat('!Y-m-d', $date_publicat
         <?php endif; ?>
         <form method="POST" action="" class="bg-[#19152A] border border-purple-400/20 rounded-2xl p-6 space-y-6">
 
-            <!-- Titre -->
             <div>
                 <label class="block mb-2">Titre</label>
                 <input type="text" name="titre" required class="w-full bg-[#0D0A16] border border-white/10 rounded-xl px-4 py-3 outline-none" placeholder="Titre du livre">
             </div>
 
-            <!-- Auteur -->
             <div>
                 <label class="block mb-2">Auteur</label>
                 <input
