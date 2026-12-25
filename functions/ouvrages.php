@@ -1,4 +1,3 @@
-
 <?php
 function getAllOuvrages($conn, $recherche = "") {
     $requete = $conn->prepare("

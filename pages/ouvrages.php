@@ -65,6 +65,19 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
 
        <?php endif; ?>
 
+       <!-- Message de suppression -->
+        <?php if (isset($_GET['deleted'])) : ?>
+
+            <div id="message-deleted" class="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-xl mb-6">  Ouvrage supprimé avec succès !
+            </div>
+            <script>
+                setTimeout(function() {
+                    document.getElementById('message-deleted').remove();
+                }, 3000);
+            </script>
+
+        <?php endif; ?>
+
         <!-- Liste des ouvrages -->
         <section class="bg-[#19152A] border border-purple-400/20 rounded-2xl p-6">
 
@@ -118,11 +131,14 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
                                     </td>
 
                                     <td class="px-4 py-3"> <a href="modifier_ouvrage.php?id=<?= $ouvrage['id_ouvrage'] ?>" class="text-purple-400 hover:text-purple-300"> Modifier </a>
+                                    <form method="POST" action="supprimer_ouvrage.php" onsubmit="return confirm('Voulez-vous vraiment supprimer cet ouvrage ?');"class="inline-block ml-3">
+                                     <input type="hidden" name="id_ouvrage" value="<?= $ouvrage['id_ouvrage'] ?>">
+                                     <button type="submit" class="text-red-400 hover:text-red-300"> Supprimer </button>
+                                    </form>
                                     </td>
 
                                 </tr>
                                 
-
                             <?php endforeach; ?>
 
                         </tbody>
