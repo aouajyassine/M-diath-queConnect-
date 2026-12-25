@@ -23,11 +23,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $categoriesChoisies = $_POST['categories'] ?? [];
 
+    // Validation du titre
+$titreValide = filter_var( $titre, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^[\p{L}\p{M}0-9\s'’.,:;!?()\-]+$/u" ] ]);
+
+// Validation d'auteur
+$auteurValide = filter_var( $auteur, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^[\p{L}\p{M}\s'’.-]+$/u" ] ]);
+
+// Validation de la date
+$dateValide = filter_var( $date_publication, FILTER_VALIDATE_REGEXP, [ "options" => [ "regexp" => "/^\d{4}-\d{2}-\d{2}$/" ]]);
+
+// Vérifier si la date existe réellement
+$dateValide = $dateValide && DateTime::createFromFormat('!Y-m-d', $date_publication) !== false && DateTime::createFromFormat('!Y-m-d', $date_publication)->format('Y-m-d') === $date_publication;
+
     // Vérifier les champs obligatoires
-    if (empty($titre) || empty($auteur) || empty($date_publication) || empty($categoriesChoisies)) {
-
-        $messageErreur = "Veuillez remplir tous les champs et choisir au moins une catégorie.";
-
+ if ( empty($titre) || empty($auteur) || empty($date_publication) || empty($categoriesChoisies) ||$titreValide === false || $auteurValide === false || $dateValide === false) { 
+    $messageErreur = "Veuillez saisir des informations valides.";
     } else {
 
         try {
