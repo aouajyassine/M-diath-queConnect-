@@ -37,10 +37,7 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
                 <h1 class="text-3xl font-bold mt-2">Gestion des ouvrages</h1>
             </div>
 
-            <a href="ajouter_ouvrage.php"
-               class="px-5 py-3 bg-violet-600 hover:bg-violet-700 rounded-xl font-medium transition">
-                + Ajouter un ouvrage
-            </a>
+            <a href="ajouter_ouvrage.php" class="px-5 py-3 bg-violet-600 hover:bg-violet-700 rounded-xl font-medium transition">+ Ajouter un ouvrage </a>
         </header>
          
         <?php if (isset($_GET['success'])) : ?>
@@ -53,6 +50,18 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
             document.getElementById('message-success').remove();
         }, 3000);
     </script>
+    <?php endif; ?>
+     <!-- Message de modification d'ouvreage -->
+         <?php if (isset($_GET['modified'])) : ?>
+
+    <div id="message-modified" class="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-xl mb-6">Ouvrage modifié avec succès !
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById('message-modified').remove();
+        }, 3000);
+    </script>
 
        <?php endif; ?>
 
@@ -63,18 +72,9 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
 
             <form method="GET" action="" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-                <input
-                    type="text"
-                    name="recherche"
-                    value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"
-                    placeholder="Rechercher par titre ou auteur..."
-                    class="w-full bg-[#0D0A16] border border-white/10 rounded-xl px-4 py-3 text-white"
-                >
+                <input type="text" name="recherche" value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>" placeholder="Rechercher par titre ou auteur..." class="w-full bg-[#0D0A16] border border-white/10 rounded-xl px-4 py-3 text-white" >
 
-                <button type="submit"
-                    class="px-6 py-3 bg-violet-600 hover:bg-violet-700 rounded-xl font-medium">
-                    Rechercher
-                </button>
+                <button type="submit" class="px-6 py-3 bg-violet-600 hover:bg-violet-700 rounded-xl font-medium"> Rechercher </button>
 
             </form>
 
@@ -90,6 +90,7 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
                                 <th class="px-4 py-3">Titre</th>
                                 <th class="px-4 py-3">Auteur</th>
                                 <th class="px-4 py-3">Date de publication</th>
+                                <th class="px-4 py-3">Actions</th>
                             </tr>
                         </thead>
 
@@ -98,6 +99,7 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
                             <?php foreach ($ouvrages as $ouvrage) : ?>
 
                                 <tr class="border-b border-white/5 hover:bg-white/5">
+                                    
 
                                     <td class="px-4 py-3">
                                         <?= htmlspecialchars($ouvrage['id_ouvrage'], ENT_QUOTES, 'UTF-8') ?>
@@ -115,7 +117,11 @@ $nom = htmlspecialchars($_SESSION['nom'], ENT_QUOTES, 'UTF-8');
                                         <?= htmlspecialchars($ouvrage['date_publication'], ENT_QUOTES, 'UTF-8') ?>
                                     </td>
 
+                                    <td class="px-4 py-3"> <a href="modifier_ouvrage.php?id=<?= $ouvrage['id_ouvrage'] ?>" class="text-purple-400 hover:text-purple-300"> Modifier </a>
+                                    </td>
+
                                 </tr>
+                                
 
                             <?php endforeach; ?>
 
