@@ -711,7 +711,7 @@ The repository currently contains **no image files**, so this README deliberatel
 <p align="center">
   <strong>Yassine Aouaj</strong><br/>
   <sub>Developer of MédiathèqueConnect</sub><br/>
-  <a href="https://github.com/aouajyassinet">github.com/aouajyassine-ship-it</a>
+  <a href="https://github.com/aouajyassine">github.com/aouajyassine-ship-it</a>
 </p>
 
 ---
