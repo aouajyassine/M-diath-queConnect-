@@ -484,7 +484,7 @@ PHP, MySQL and Apache do **not** need to be installed on the host — they all r
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/aouajyassine-ship-it/M-diath-queConnect-.git mediathequeconnect
+git clone https://github.com/aouajyassine/M-diath-queConnect-.git mediathequeconnect
 cd mediathequeconnect
 ```
 
