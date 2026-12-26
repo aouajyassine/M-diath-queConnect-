@@ -47,7 +47,7 @@ Today the project covers authentication, the dashboard, complete book management
 | **Objective** | Digitize daily library operations and centralize records |
 | **Interface** | French · dark-purple theme · responsive Tailwind CSS |
 | **Stack** | PHP 8.2 · Apache · MySQL 8.0 · PDO · Tailwind CSS · Docker Compose |
-| **Repository** | [aouajyassine-ship-it/M-diath-queConnect-](https://github.com/aouajyassine-ship-it/M-diath-queConnect-) |
+| **Repository** | [aouajyassine/M-diath-queConnect-](https://github.com/aouajyassine/M-diath-queConnect-) |
 
 **Current implementation status**
 
@@ -711,7 +711,7 @@ The repository currently contains **no image files**, so this README deliberatel
 <p align="center">
   <strong>Yassine Aouaj</strong><br/>
   <sub>Developer of MédiathèqueConnect</sub><br/>
-  <a href="https://github.com/aouajyassine">github.com/aouajyassine-ship-it</a>
+  <a href="https://github.com/aouajyassine">github.com/aouajyassine</a>
 </p>
 
 ---
