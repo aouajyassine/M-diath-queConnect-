@@ -11,6 +11,25 @@ require_once __DIR__ . "/../config/connexion.php";
 
 require_once __DIR__ . "/../functions/ouvrages.php";
 
+$requete = $conn->prepare("SELECT COUNT(*) FROM ouvrages");
+$requete->execute();
+$totalOuvrages = $requete->fetchColumn();
+
+$requete = $conn->prepare("SELECT COUNT(*) FROM adherents");
+$requete->execute();
+$totalAdherents = $requete->fetchColumn();
+
+$requete = $conn->prepare("
+    SELECT COUNT(*) FROM prets
+    WHERE date_retour_effective IS NULL
+");
+$requete->execute();
+$totalEmprunts = $requete->fetchColumn();
+
+$requete = $conn->prepare("SELECT COUNT(*) FROM categories");
+$requete->execute();
+$totalCategories = $requete->fetchColumn();
+
 $recherche = $_GET['recherche'] ?? "";
 
 $ouvrages = getAllOuvrages($conn , $recherche);
@@ -98,7 +117,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                 <span class="text-sm">Ouvrages</span>
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/[0.04] transition">
+            <a href="adherents.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/[0.04] transition">
 
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
@@ -118,7 +137,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                 <span class="text-sm">Emprunts</span>
             </a>
 
-            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/[0.04] transition">
+            <a href="categories.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/[0.04] transition">
 
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
@@ -221,7 +240,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                             </div>
                         </div>
 
-                        <h4 class="text-3xl font-bold">--</h4>
+                        <h4 class="text-3xl font-bold"><?= $totalOuvrages ?></h4>
                         <p class="text-xs text-gray-500 mt-2">Ouvrages enregistrés</p>
 
                     </div>
@@ -241,7 +260,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                             </div>
                         </div>
 
-                        <h4 class="text-3xl font-bold">--</h4>
+                        <h4 class="text-3xl font-bold"><?= $totalAdherents ?></h4>
                         <p class="text-xs text-gray-500 mt-2">Membres inscrits</p>
 
                     </div>
@@ -261,7 +280,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                             </div>
                         </div>
 
-                        <h4 class="text-3xl font-bold">--</h4>
+                        <h4 class="text-3xl font-bold"><?= $totalEmprunts ?></h4>
                         <p class="text-xs text-gray-500 mt-2">Prêts en cours</p>
 
                     </div>
@@ -281,7 +300,7 @@ $nom = htmlspecialchars($_SESSION['nom']);
                             </div>
                         </div>
 
-                        <h4 class="text-3xl font-bold">--</h4>
+                        <h4 class="text-3xl font-bold"><?= $totalCategories ?></h4>
                         <p class="text-xs text-gray-500 mt-2">Catégories disponibles</p>
 
                     </div>

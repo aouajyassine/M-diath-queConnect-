@@ -33,22 +33,9 @@ $requeteId->execute();
 
 $id_pret = $requeteId->fetchColumn();
 
-   $requete = $conn->prepare(" INSERT INTO prets ( id_pret, date_emprunt, date_retour_prevue, id_adherent, id_ouvrage)VALUES (
-        :id_pret,
-        :date_emprunt,
-        :date_retour_prevue,
-        :id_adherent,
-        :id_ouvrage
-    )
-");
+   $requete = $conn->prepare(" INSERT INTO prets ( id_pret, date_emprunt, date_retour_prevue, id_adherent, id_ouvrage)VALUES (:id_pret, :date_emprunt, :date_retour_prevue, :id_adherent, :id_ouvrage )");
 
-$requete->execute([
-    "id_pret" => $id_pret,
-    "date_emprunt" => $date_emprunt,
-    "date_retour_prevue" => $date_retour_prevue,
-    "id_adherent" => $id_adherent,
-    "id_ouvrage" => $id_ouvrage
-]);
+$requete->execute(["id_pret" => $id_pret, "date_emprunt" => $date_emprunt, "date_retour_prevue" => $date_retour_prevue,"id_adherent" => $id_adherent, "id_ouvrage" => $id_ouvrage]);
 
 
     header("Location: ajouter_pret.php?success=1");
